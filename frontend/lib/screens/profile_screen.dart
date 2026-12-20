@@ -14,8 +14,6 @@ class ProfileScreen extends ConsumerStatefulWidget {
 }
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
-  String? _connectionStatus;
-
   void _editProfileName(String current) {
     final ctrl = TextEditingController(text: current);
     showDialog<void>(
@@ -47,52 +45,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
-  void _editBackendUrl(String current) {
-    final ctrl = TextEditingController(text: current);
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('C++ Backend Server URL'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Use http://10.0.2.2:8080 for Android Emulator, or your PC LAN IP (e.g. http://192.168.1.10:8080) for a physical device.',
-              style: TextStyle(fontSize: 12),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: ctrl,
-              decoration: const InputDecoration(labelText: 'Backend URL'),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              final url = ctrl.text.trim();
-              if (url.isNotEmpty) {
-                await ref.read(settingsProvider.notifier).setBackendUrl(url);
-                ref.invalidate(catalogProvider);
-              }
-              if (ctx.mounted) Navigator.pop(ctx);
-            },
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
-    final strings = AppStrings(settings.languageCode);
+    const strings = AppStrings();
 
     return Scaffold(
       appBar: AppBar(title: Text(strings.settings)),
@@ -125,23 +81,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ref.read(settingsProvider.notifier).toggleDarkMode(v),
                 ),
                 const Divider(height: 1),
-                ListTile(
-                  title: const Text('Language / மொழி'),
-                  subtitle: Text(settings.languageCode == 'ta'
-                      ? 'தமிழ் (Tamil)'
-                      : 'English'),
-                  trailing: SegmentedButton<String>(
-                    segments: const [
-                      ButtonSegment(value: 'en', label: Text('EN')),
-                      ButtonSegment(value: 'ta', label: Text('தமிழ்')),
-                    ],
-                    selected: {settings.languageCode},
-                    onSelectionChanged: (sel) => ref
-                        .read(settingsProvider.notifier)
-                        .setLanguage(sel.first),
-                  ),
-                ),
-                const Divider(height: 1),
                 SwitchListTile(
                   title: const Text('Learning Reminders'),
                   subtitle: const Text('Daily museum activity notifications'),
@@ -159,50 +98,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ref.read(settingsProvider.notifier).toggleOfflineMode(v);
                     ref.invalidate(catalogProvider);
                   },
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.dns_outlined),
-                  title: const Text('C++ Backend URL'),
-                  subtitle: Text(settings.backendUrl),
-                  trailing: const Icon(Icons.edit_outlined),
-                  onTap: () => _editBackendUrl(settings.backendUrl),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                  child: Row(
-                    children: [
-                      ElevatedButton.icon(
-                        icon: const Icon(Icons.wifi_tethering),
-                        label: const Text('Test C++ API'),
-                        onPressed: () async {
-                          final ok =
-                              await ref.read(apiServiceProvider).checkHealth();
-                          if (mounted) {
-                            setState(() {
-                              _connectionStatus = ok
-                                  ? 'Connected to C++ Crow REST API'
-                                  : 'Backend unreachable (Offline mode active)';
-                            });
-                          }
-                        },
-                      ),
-                      const SizedBox(width: 12),
-                      if (_connectionStatus != null)
-                        Expanded(
-                          child: Text(
-                            _connectionStatus!,
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
-                    ],
-                  ),
                 ),
               ],
             ),
@@ -270,7 +165,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     'Museora — Cultural Museum Activity Book\n'
                     'Project ID: 2526J0837 | Class: II B.Sc.IT - A\n'
                     'Version: 1.0.0\n\n'
-                    'Privacy: Personal notes, bookmarks, and progress are stored locally on your device and isolated per installation ID when synced to the C++ backend.',
+                    'Privacy: Personal notes, bookmarks, and progress are stored locally on your device and isolated per installation ID when synced to the backend.',
                     style: TextStyle(fontSize: 13, height: 1.45),
                   ),
                 ],

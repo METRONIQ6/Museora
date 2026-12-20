@@ -140,10 +140,7 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
                     ),
                     ...bundle.activityBooks.map(
                       (book) => _BookChipCard(
-                        title: settings.languageCode == 'ta' &&
-                                book.titleTa.isNotEmpty
-                            ? book.titleTa
-                            : book.title,
+                        title: book.title,
                         subtitle:
                             '${book.difficulty} • ${book.estimatedMinutes} min',
                         selected: _selectedBookId == book.id,

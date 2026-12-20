@@ -261,10 +261,7 @@ class HomeScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                settings.languageCode == 'ta' &&
-                                        artifactOfDay.titleTa.isNotEmpty
-                                    ? artifactOfDay.titleTa
-                                    : artifactOfDay.title,
+                                artifactOfDay.title,
                                 style: Theme.of(context).textTheme.titleLarge,
                               ),
                               const SizedBox(height: 4),
@@ -349,10 +346,7 @@ class HomeScreen extends ConsumerWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        settings.languageCode == 'ta' &&
-                                                m.nameTa.isNotEmpty
-                                            ? m.nameTa
-                                            : m.name,
+                                        m.name,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: Theme.of(context)
@@ -395,11 +389,7 @@ class HomeScreen extends ConsumerWidget {
                         size: 18,
                         color: MuseoraColors.heritageBrown,
                       ),
-                      label: Text(
-                        settings.languageCode == 'ta' && cat.nameTa.isNotEmpty
-                            ? cat.nameTa
-                            : cat.name,
-                      ),
+                      label: Text(cat.name),
                       onPressed: () =>
                           context.go('/explore?category=${cat.id}'),
                     );

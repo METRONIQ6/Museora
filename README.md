@@ -22,10 +22,7 @@ Double-click **[Launch_Museora.bat](Launch_Museora.bat)** in the project root!
 
 A single click automatically launches **both**:
 1. **C++17 Crow REST API + SQLite3 Backend** on `http://127.0.0.1:18080`
-2. **Mobile-Framed Localhost Preview** (`http://127.0.0.1:18080`) featuring:
-   - **Android Mobile Frame** & **iPhone Mobile Frame** toggle
-   - **Live C++ REST API Status** indicator (`/api/health`)
-   - **Direct Android APK Download** (`http://127.0.0.1:18080/download/Museora-v1.0.0.apk`)
+2. **iPhone-Framed Localhost Preview** (`http://127.0.0.1:18080`) displaying the live Museora app inside a clean iPhone device frame.
 
 ---
 
@@ -37,7 +34,7 @@ A single click automatically launches **both**:
 - **50-Question Heritage Quiz**: Filterable by category and difficulty, with score calculation, explanations, retry, and quiz history.
 - **15-Era Historical Timeline**: Chronological journey from Harappan Civilization and Keeladi Sangam Age through Pallava, Chola, Nayak, and Modern Digital Heritage.
 - **My Heritage Journal & Visit Checklist**: Create/edit/delete personal notes, manage museum visit checklists, save bookmarks, and export notes as a **PDF reference**.
-- **Bilingual & Theme Support**: English & Tamil (`தமிழ்`) interface switching, Light & Dark modes, and full offline functionality.
+- **Theme & Offline Support**: Clean English interface, Light & Dark modes, and full offline functionality.
 
 ---
 

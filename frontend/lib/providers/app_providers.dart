@@ -28,7 +28,8 @@ class AppSettingsState {
     this.languageCode = 'en',
     this.notificationsEnabled = true,
     this.offlineMode = false,
-    this.backendUrl = kIsWeb ? 'http://127.0.0.1:18080' : 'http://10.0.2.2:8080',
+    this.backendUrl =
+        kIsWeb ? 'http://127.0.0.1:18080' : 'http://10.0.2.2:8080',
     this.onboardingDone = false,
   });
 

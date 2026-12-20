@@ -14,7 +14,6 @@ class ArtifactDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final catalogAsync = ref.watch(catalogProvider);
     final bookmarks = ref.watch(bookmarksProvider);
-    final lang = ref.watch(settingsProvider).languageCode;
 
     return catalogAsync.when(
       loading: () => const Scaffold(
@@ -42,9 +41,7 @@ class ArtifactDetailScreen extends ConsumerWidget {
 
         return Scaffold(
           appBar: AppBar(
-            title: Text(lang == 'ta' && artifact.titleTa.isNotEmpty
-                ? artifact.titleTa
-                : artifact.title),
+            title: Text(artifact.title),
             actions: [
               IconButton(
                 tooltip: isSaved ? 'Remove Bookmark' : 'Bookmark Artifact',

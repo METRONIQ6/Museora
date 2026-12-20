@@ -115,10 +115,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        settings.languageCode == 'ta' &&
-                                                m.nameTa.isNotEmpty
-                                            ? m.nameTa
-                                            : m.name,
+                                        m.name,
                                         style: Theme.of(context)
                                             .textTheme
                                             .titleLarge,
@@ -179,12 +176,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                           (cat) => Padding(
                             padding: const EdgeInsets.only(right: 8),
                             child: ChoiceChip(
-                              label: Text(
-                                settings.languageCode == 'ta' &&
-                                        cat.nameTa.isNotEmpty
-                                    ? cat.nameTa
-                                    : cat.name,
-                              ),
+                              label: Text(cat.name),
                               selected: _selectedCategory == cat.id,
                               onSelected: (_) =>
                                   setState(() => _selectedCategory = cat.id),
@@ -225,10 +217,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        settings.languageCode == 'ta' &&
-                                                art.titleTa.isNotEmpty
-                                            ? art.titleTa
-                                            : art.title,
+                                        art.title,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: Theme.of(context)

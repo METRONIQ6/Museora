@@ -14,7 +14,6 @@ class MuseumDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final catalogAsync = ref.watch(catalogProvider);
     final bookmarks = ref.watch(bookmarksProvider);
-    final lang = ref.watch(settingsProvider).languageCode;
 
     return catalogAsync.when(
       loading: () => const Scaffold(
@@ -36,9 +35,7 @@ class MuseumDetailScreen extends ConsumerWidget {
 
         return Scaffold(
           appBar: AppBar(
-            title: Text(lang == 'ta' && museum.nameTa.isNotEmpty
-                ? museum.nameTa
-                : museum.name),
+            title: Text(museum.name),
             actions: [
               IconButton(
                 tooltip: isSaved ? 'Remove Bookmark' : 'Bookmark Museum',

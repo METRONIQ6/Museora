@@ -11,7 +11,6 @@ class TimelineScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final catalogAsync = ref.watch(catalogProvider);
-    final lang = ref.watch(settingsProvider).languageCode;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Historical Timeline')),
@@ -71,9 +70,7 @@ class TimelineScreen extends ConsumerWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                lang == 'ta' && entry.eraTitleTa.isNotEmpty
-                                    ? entry.eraTitleTa
-                                    : entry.eraTitle,
+                                entry.eraTitle,
                                 style: Theme.of(context).textTheme.titleLarge,
                               ),
                               const SizedBox(height: 2),
