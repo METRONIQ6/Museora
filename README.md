@@ -1,6 +1,6 @@
 # Museora — Cultural Museum Activity Book (v1.0.0)
 
-**Museora** is a production-ready, offline-first **Android mobile application** (`com.museora.app`) powered by **Flutter (Dart)**, a genuine **C++17 REST API backend (Crow + Asio)**, and **SQLite**, designed to help learners discover, explore, and preserve cultural museum heritage—with special emphasis on **Tamil Nadu heritage, Sangam literature, Keeladi archaeology, Chola bronzes, and Indian & global civilizations**.
+**Museora** is a full-stack, offline-first **Android mobile application** (`com.museora.app`) built with **Flutter (Dart)**, a genuine **C++17 REST API backend (Crow + Asio)**, and **SQLite**, designed to help learners discover, explore, and preserve cultural museum heritage—with special emphasis on **Tamil Nadu heritage, Sangam literature, Keeladi archaeology, Chola bronzes, and Indian & global civilizations**.
 
 ---
 
@@ -11,88 +11,105 @@
 - **Domain:** Culture & Heritage
 - **Project Title:** Cultural Museum Activity Book
 - **Class:** II B.Sc.IT - A
-- **Current Version:** `1.0.0` (Build `+1`)
-- **Release APK:** `releases/Museora-v1.0.0.apk`
+- **Current Version:** `1.0.0`
+- **GitHub Repository:** https://github.com/METRONIQ6/Museora
+- **Release APK:** https://github.com/METRONIQ6/Museora/releases/tag/v1.0.0 (`releases/Museora-v1.0.0.apk`)
+- **Development Prompts (A–Z):** See [PROMPTS.md](PROMPTS.md)
 
 ---
 
-## One-Click Localhost Run (C++ Backend + Mobile Frame Preview)
+## How to Run & Operate Museora (Step-by-Step)
 
-Double-click **[Launch_Museora.bat](Launch_Museora.bat)** in the project root!
+### Option A: One-Click Localhost Launch (iPhone Frame + C++ Backend)
+1. Open the `Museora` folder and **double-click `Launch_Museora.bat`**.
+2. This single action automatically starts:
+   - The **C++17 Crow REST API + SQLite3 Backend** on `http://127.0.0.1:18080`
+   - The **iPhone-Framed Localhost Preview** at `http://127.0.0.1:18080` (opens automatically in your default browser).
 
-A single click automatically launches **both**:
-1. **C++17 Crow REST API + SQLite3 Backend** on `http://127.0.0.1:18080`
-2. **iPhone-Framed Localhost Preview** (`http://127.0.0.1:18080`) displaying the live Museora app inside a clean iPhone device frame.
+### Option B: Install & Operate on an Android Phone
+1. Download `Museora-v1.0.0.apk` from the [GitHub Release](https://github.com/METRONIQ6/Museora/releases/tag/v1.0.0) (or `releases/Museora-v1.0.0.apk`).
+2. Transfer it to your Android phone and tap to install (or run `adb install -r releases/Museora-v1.0.0.apk`).
+3. **Offline Mode Built-In:** All 10 museums, 40 artifacts, 20 activities, 50 quizzes, timeline, checklist, and PDF journal export work completely offline.
+
+### Step-by-Step App Operating Guide
+1. **Splash & Onboarding:**
+   - Launch **Museora** to view the animated entrance logo.
+   - Swipe through the 3 onboarding cards (**Discover Cultural Heritage**, **Explore Museums and Artifacts**, **Learn Through Interactive Activities**) and tap **Get Started** (or **Skip**).
+2. **Home Tab:**
+   - View your personalized greeting, **Learning Progress** bar, **Artifact of the Day**, **Daily Learning Activity**, **Featured Museums**, and **Heritage Categories**.
+   - Tap the top search bar to search across museums, artifacts, activities, and timeline eras.
+   - Use quick chips to jump directly to **Historical Timeline**, **Heritage Quiz**, **Museum Visit Checklist**, or **Saved Items**.
+3. **Explore Tab:**
+   - Switch between **Museum Explorer** (10 curated museum profiles) and **Artifact Gallery** (40 artifacts with 10 category filter chips).
+   - Tap any museum or artifact to view verified historical background, origin, material, cultural significance, source references, bookmark toggle, or add a study note.
+4. **Activities Tab:**
+   - Filter by any of the **5 Activity Books** and complete **20 interactive activities** (including identify artifact, match period, MCQ, True/False, fill-in-the-blank, puzzles, timeline order, checklist, observation, and reflection).
+   - Tap the lightbulb icon for a **Hint**, submit your answer for immediate feedback and explanations, and earn points.
+   - Launch **Heritage Quiz** (50 questions filterable by category and difficulty) or **Historical Timeline** (15 chronological eras).
+5. **Journal Tab:**
+   - Tap **+ New Note** to record cultural observations, edit or delete entries, and filter by category.
+   - Tap **Checklist** to manage your Museum Visit Checklist, or **Bookmarks** to view saved items.
+   - Tap the **PDF icon** in the top-right corner to export **My Heritage Journal** and your progress summary as a PDF reference.
+6. **Profile Tab:**
+   - Edit your explorer display name, toggle **Dark Mode**, **Learning Reminders**, or **Offline Mode**, view **Progress & Achievements** (10 badges), or reset learning progress.
 
 ---
 
-## Key Features
-
-- **10 Curated Museum Profiles**: Government Museum Chennai, National Museum New Delhi, Indian Museum Kolkata, Salar Jung Museum, Thanjavur Art Gallery, Keeladi Site Museum, British Museum, Musée du Louvre, The Met, and Madurai Heritage Museum.
-- **40 Cultural Artifacts & 10 Heritage Categories**: Detailed historical period, origin, material, cultural significance, interesting facts, and source references.
-- **Interactive Activity Book (5 Books, 20 Activities)**: Identify artifact, match historical periods, MCQ, True/False, fill in the blanks, puzzles, timeline ordering, checklists, observations, and reflections—with hints, immediate feedback, explanations, and points.
-- **50-Question Heritage Quiz**: Filterable by category and difficulty, with score calculation, explanations, retry, and quiz history.
-- **15-Era Historical Timeline**: Chronological journey from Harappan Civilization and Keeladi Sangam Age through Pallava, Chola, Nayak, and Modern Digital Heritage.
-- **My Heritage Journal & Visit Checklist**: Create/edit/delete personal notes, manage museum visit checklists, save bookmarks, and export notes as a **PDF reference**.
-- **Theme & Offline Support**: Clean English interface, Light & Dark modes, and full offline functionality.
-
----
-
-## Technology Stack
-
-| Layer | Technology |
-|---|---|
-| **Mobile App** | Flutter 3.50, Dart 3.14, Material Design 3 |
-| **State & Routing** | Riverpod (`flutter_riverpod`), `go_router` |
-| **Networking & Storage** | Dio, SQLite (`sqflite`), `shared_preferences`, `pdf` / `printing` |
-| **C++ Backend** | C++17, Crow v1.3.5, Standalone Asio, `nlohmann/json` |
-| **Database & Build** | SQLite3 (prepared statements, WAL mode, `X-Installation-Id` isolation), CMake 3.22, Ninja |
-| **CI/CD** | GitHub Actions (`.github/workflows/ci.yml`) |
-
----
-
-## Project Folder Structure
+## Repository Structure (Separated Frontend & Backend)
 
 ```text
 Museora/
-├── Launch_Museora.bat         # One-click Windows launcher (C++ API + Mobile Preview)
-├── preview/                   # Android & iPhone mobile-frame localhost preview
-├── frontend/                  # Flutter Android & Web project
-│   ├── android/               # Android Gradle & Manifest (com.museora.app)
-│   ├── assets/                # Bundled JSON dataset, logo, cultural illustrations
+├── Launch_Museora.bat         # One-click Windows launcher (C++ API + iPhone Preview)
+├── PROMPTS.md                 # 18 A-to-Z development prompts in English
+├── README.md                  # Complete documentation & operating guide
+├── preview/                   # iPhone-framed localhost preview (index.html)
+├── frontend/                  # Flutter Android & Web frontend (com.museora.app)
+│   ├── android/               # Android Gradle & Manifest
+│   ├── assets/                # Bundled offline JSON, custom logo & illustrations
 │   ├── lib/                   # Screens, models, providers, repositories, services
-│   └── test/                  # Unit & widget tests
-├── backend/                   # C++17 REST API server
+│   ├── test/                  # Unit & widget tests
+│   └── pubspec.yaml
+├── backend/                   # Genuine C++17 REST API backend
 │   ├── controllers/           # ApiController.hpp
 │   ├── include/               # Database.hpp, JsonHelper.hpp, Logger.hpp
-│   ├── routes/                # Routes.hpp (REST API + preview + APK download)
+│   ├── routes/                # Routes.hpp (REST API + preview serving)
 │   ├── services/              # HeritageService.hpp
 │   ├── src/                   # main.cpp, Database.cpp, HeritageService.cpp
-│   └── tests/                 # test_backend.cpp (CTest)
-├── database/                  # schema.sql & seed.sql
-├── scripts/                   # Windows (.ps1) & Linux (.sh) automation scripts
-├── docs/                      # Architecture, ER diagrams, API & testing docs
-├── releases/                  # Museora-v1.0.0.apk
-└── .github/workflows/ci.yml   # Automated C++ & Flutter CI
+│   ├── tests/                 # test_backend.cpp (CTest)
+│   └── CMakeLists.txt
+├── database/                  # SQLite schema.sql & seed.sql
+├── scripts/                   # Windows (.ps1) & Linux (.sh) build/run scripts
+├── docs/                      # Architecture, ER diagrams, API, CI & test reports
+└── releases/                  # Museora-v1.0.0.apk (also on GitHub Releases)
 ```
 
 ---
 
-## Android APK Installation
+## Manual Developer Commands
 
-Download `releases/Museora-v1.0.0.apk` (from the GitHub Release, `releases/` folder, or the localhost preview's **Download Android APK** button) and install it on your Android device:
+### Build & Test C++ Backend
+```powershell
+.\scripts\setup_and_build.ps1
+.\scripts\run_backend.ps1
+```
 
+### Build & Test Flutter Frontend
 ```bash
-adb install -r releases/Museora-v1.0.0.apk
+cd frontend
+flutter pub get
+dart format lib test
+flutter analyze
+flutter test
+flutter build apk --release
 ```
-
-- **Offline Ready**: All 10 museums, 40 artifacts, 20 activities, 50 quizzes, bookmarks, checklists, and PDF journal exports work offline without any server.
-- **Live C++ Sync**: When running the C++ backend on your PC, set the Backend URL in **Profile -> C++ Backend URL** (e.g., `http://10.0.2.2:18080` for emulator or `http://<YOUR_PC_IP>:18080` for a physical phone).
 
 ---
 
-## Documentation
+## Documentation & Attribution
+- [A-to-Z Development Prompts](PROMPTS.md)
 - [System Architecture, ER & Workflow Diagrams](docs/ARCHITECTURE.md)
 - [C++ REST API Documentation](docs/API_DOCUMENTATION.md)
 - [Installation & User Guide](docs/INSTALLATION_AND_USER_GUIDE.md)
 - [Testing & QA Report](docs/TESTING_REPORT.md)
+
+All museum and artifact profiles are curated from established archaeological and museum archives (Government Museum Chennai, Tamil Nadu State Department of Archaeology, Archaeological Survey of India, National Museum New Delhi, Indian Museum Kolkata, Salar Jung Museum, The British Museum, Musée du Louvre, and The Metropolitan Museum of Art). Visual illustrations and icons in `frontend/assets/` are original Museora assets.
