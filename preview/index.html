@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Museora — Mobile Preview & APK Download</title>
+  <style>
+    :root {
+      --brown: #795548;
+      --gold: #C49A45;
+      --cream: #FAF6ED;
+      --terracotta: #B85C38;
+      --charcoal: #252525;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #FAF6ED 0%, #EFE5D1 100%);
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 32px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 1020px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFFDF9;
+      border: 1px solid rgba(196, 154, 69, 0.4);
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: 0 6px 24px rgba(121, 85, 72, 0.08);
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--brown);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--cream);
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .brand h1 { font-size: 20px; color: var(--brown); letter-spacing: 0.5px; }
+    .brand p { font-size: 12px; color: var(--terracotta); font-weight: 600; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      border: 1px solid rgba(121, 85, 72, 0.3);
+      background: #FAF6ED;
+      color: var(--charcoal);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.active {
+      background: var(--brown);
+      color: #fff;
+      border-color: var(--brown);
+    }
+    .btn-download {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #ece7dc;
+      color: #555;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #999;
+    }
+    .status-pill.ok { background: #e6f4ea; color: #137333; }
+    .status-pill.ok .dot { background: #1e8e3e; }
+
+    /* Device Frames */
+    .stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .phone-frame {
+      position: relative;
+      background: #1b1b1d;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(37, 37, 37, 0.28);
+      transition: all 0.3s ease;
+    }
+    .phone-frame.android {
+      width: 388px;
+      height: 800px;
+      border-radius: 34px;
+      border: 3px solid #3a3a3f;
+    }
+    .phone-frame.iphone {
+      width: 396px;
+      height: 820px;
+      border-radius: 50px;
+      border: 4px solid #48484e;
+      padding: 16px;
+    }
+    .notch {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: #111;
+    }
+    .phone-frame.android .notch {
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+    .phone-frame.iphone .notch {
+      top: 24px;
+      width: 112px;
+      height: 26px;
+      border-radius: 16px;
+    }
+    .screen {
+      width: 100%;
+      height: 100%;
+      background: #FAF6ED;
+      overflow: hidden;
+      border-radius: 24px;
+    }
+    .phone-frame.iphone .screen {
+      border-radius: 38px;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .footer-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #6b5b53;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">M</div>
+      <div>
+        <h1>Museora Mobile Preview</h1>
+        <p>Cultural Museum Activity Book • v1.0.0 (Project 2526J0837)</p>
+      </div>
+    </div>
+    <div class="controls">
+      <span id="apiStatus" class="status-pill">
+        <span class="dot"></span> Checking C++ API...
+      </span>
+      <button id="btnAndroid" class="btn active" onclick="setFrame('android')">
+        Android Frame
+      </button>
+      <button id="btnIphone" class="btn" onclick="setFrame('iphone')">
+        iPhone Frame
+      </button>
+      <a class="btn btn-download" href="/download/Museora-v1.0.0.apk" download="Museora-v1.0.0.apk">
+        Download Android APK
+      </a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div id="phoneFrame" class="phone-frame android">
+      <div class="notch"></div>
+      <div class="screen">
+        <iframe src="/app/index.html" title="Museora Mobile App"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-note">
+    Powered by C++17 Crow REST API + SQLite3 &amp; Flutter • Install <code>Museora-v1.0.0.apk</code> on any Android phone for full offline &amp; native experience.
+  </p>
+
+  <script>
+    function setFrame(mode) {
+      const frame = document.getElementById('phoneFrame');
+      const btnA = document.getElementById('btnAndroid');
+      const btnI = document.getElementById('btnIphone');
+      if (mode === 'iphone') {
+        frame.className = 'phone-frame iphone';
+        btnI.classList.add('active');
+        btnA.classList.remove('active');
+      } else {
+        frame.className = 'phone-frame android';
+        btnA.classList.add('active');
+        btnI.classList.remove('active');
+      }
+    }
+
+    async function checkBackend() {
+      const el = document.getElementById('apiStatus');
+      try {
+        const res = await fetch('/api/health');
+        const json = await res.json();
+        if (json.status === 'ok') {
+          el.className = 'status-pill ok';
+          el.innerHTML = '<span class="dot"></span> C++ REST API: Connected';
+          return;
+        }
+      } catch (_) {}
+      el.className = 'status-pill';
+      el.innerHTML = '<span class="dot"></span> C++ REST API: Offline';
+    }
+    checkBackend();
+    setInterval(checkBackend, 8000);
+  </script>
+</body>
+</html>

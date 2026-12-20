@@ -1,0 +1,47 @@
+name: Museora CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  cpp-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install C++ dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++ libsqlite3-dev libasio-dev
+      - name: Configure and build C++ backend
+        run: |
+          cmake -S backend -B backend/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build backend/build -j 4
+      - name: Run C++ backend unit tests
+        run: ctest --test-dir backend/build --output-on-failure
+
+  flutter-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Install Flutter dependencies
+        working-directory: frontend
+        run: flutter pub get
+      - name: Analyze & Test
+        working-directory: frontend
+        run: |
+          flutter analyze
+          flutter test
+      - name: Build Android Release APK
+        working-directory: frontend
+        run: flutter build apk --release
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Museora-v1.0.0.apk
+          path: frontend/build/app/outputs/flutter-apk/app-release.apk
