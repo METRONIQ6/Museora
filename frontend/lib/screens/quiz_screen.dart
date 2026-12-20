@@ -213,17 +213,20 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                         ),
                         const SizedBox(height: 20),
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            OutlinedButton(
-                              onPressed: () =>
-                                  setState(() => _quizStarted = false),
-                              child: const Text('Quiz Menu'),
+                            Expanded(
+                              child: OutlinedButton(
+                                onPressed: () =>
+                                    setState(() => _quizStarted = false),
+                                child: const Text('Quiz Menu'),
+                              ),
                             ),
                             const SizedBox(width: 12),
-                            ElevatedButton(
-                              onPressed: () => _startQuiz(bundle.quizzes),
-                              child: const Text('Retry Quiz'),
+                            Expanded(
+                              child: ElevatedButton(
+                                onPressed: () => _startQuiz(bundle.quizzes),
+                                child: const Text('Retry Quiz'),
+                              ),
                             ),
                           ],
                         ),

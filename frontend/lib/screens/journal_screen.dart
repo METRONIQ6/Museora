@@ -159,7 +159,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                 Expanded(
                   child: OutlinedButton.icon(
                     icon: const Icon(Icons.checklist_rtl, size: 18),
-                    label: Text(strings.visitChecklist),
+                    label: const Text(
+                      'Checklist',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     onPressed: () => context.push('/checklist'),
                   ),
                 ),
@@ -167,7 +171,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                 Expanded(
                   child: OutlinedButton.icon(
                     icon: const Icon(Icons.bookmarks_outlined, size: 18),
-                    label: Text(strings.bookmarks),
+                    label: Text(
+                      strings.bookmarks,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     onPressed: () => context.push('/bookmarks'),
                   ),
                 ),

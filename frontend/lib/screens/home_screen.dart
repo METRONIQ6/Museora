@@ -22,19 +22,28 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Row(
           children: [
-            const MuseoraLogo(size: 34),
+            const MuseoraLogo(size: 32),
             const SizedBox(width: 10),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(strings.appName),
-                Text(
-                  strings.tagline,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: MuseoraColors.terracotta,
-                      ),
-                ),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    strings.appName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    strings.tagline,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: MuseoraColors.terracotta,
+                        ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -97,26 +106,29 @@ class HomeScreen extends ConsumerWidget {
               children: [
                 // Welcome + Source badge
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
                       child: Text(
                         strings.welcome(settings.displayName),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                     ),
+                    const SizedBox(width: 8),
                     Chip(
+                      visualDensity: VisualDensity.compact,
                       avatar: Icon(
                         bundle.fromBackend
                             ? Icons.cloud_done
                             : Icons.offline_pin,
-                        size: 16,
+                        size: 15,
                         color: bundle.fromBackend
                             ? Colors.green.shade700
                             : MuseoraColors.heritageBrown,
                       ),
                       label: Text(
-                        bundle.fromBackend ? 'C++ API Live' : 'Offline Ready',
+                        bundle.fromBackend ? 'Live Sync' : 'Offline',
                         style: const TextStyle(fontSize: 11),
                       ),
                     ),
@@ -222,9 +234,13 @@ class HomeScreen extends ConsumerWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'Points: ${progress.totalPoints} • Quizzes: ${progress.quizResults.length}',
-                              style: Theme.of(context).textTheme.bodySmall,
+                            Expanded(
+                              child: Text(
+                                'Points: ${progress.totalPoints} • Quizzes: ${progress.quizResults.length}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
                             ),
                             TextButton(
                               onPressed: () => context.push('/progress'),
@@ -291,22 +307,52 @@ class HomeScreen extends ConsumerWidget {
                 // Daily Learning Activity + Continue Learning
                 SectionHeader(title: strings.dailyActivity),
                 Card(
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.all(14),
-                    leading: CircleAvatar(
-                      backgroundColor:
-                          MuseoraColors.antiqueGold.withValues(alpha: 0.2),
-                      child: const Icon(Icons.extension_outlined,
-                          color: MuseoraColors.heritageBrown),
-                    ),
-                    title: Text(dailyActivity.title),
-                    subtitle: Text(
-                      '${dailyActivity.difficulty} • +${dailyActivity.points} pts',
-                    ),
-                    trailing: ElevatedButton(
-                      onPressed: () =>
-                          context.push('/activity/${dailyActivity.id}'),
-                      child: Text(strings.continueLearning),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              backgroundColor: MuseoraColors.antiqueGold
+                                  .withValues(alpha: 0.2),
+                              child: const Icon(Icons.extension_outlined,
+                                  color: MuseoraColors.heritageBrown),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    dailyActivity.title,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    '${dailyActivity.difficulty} • +${dailyActivity.points} pts',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () =>
+                                context.push('/activity/${dailyActivity.id}'),
+                            child: Text(strings.continueLearning),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -319,7 +365,7 @@ class HomeScreen extends ConsumerWidget {
                   onAction: () => context.go('/explore'),
                 ),
                 SizedBox(
-                  height: 215,
+                  height: 220,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: featuredMuseums.length,

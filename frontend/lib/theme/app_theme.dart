@@ -168,42 +168,59 @@ class MuseoraTheme {
   static TextTheme _buildTextTheme(TextTheme base, Color textColor) {
     return base.copyWith(
       displaySmall: GoogleFonts.playfairDisplay(
-        fontSize: 30,
+        fontSize: 28,
+        height: 1.25,
         fontWeight: FontWeight.w700,
         color: textColor,
       ),
       headlineMedium: GoogleFonts.playfairDisplay(
-        fontSize: 24,
+        fontSize: 22,
+        height: 1.25,
         fontWeight: FontWeight.w700,
         color: textColor,
       ),
       headlineSmall: GoogleFonts.playfairDisplay(
-        fontSize: 20,
+        fontSize: 19,
+        height: 1.3,
         fontWeight: FontWeight.w600,
         color: textColor,
       ),
       titleLarge: GoogleFonts.playfairDisplay(
-        fontSize: 18,
+        fontSize: 17,
+        height: 1.3,
         fontWeight: FontWeight.w600,
         color: textColor,
       ),
       titleMedium: GoogleFonts.inter(
-        fontSize: 16,
+        fontSize: 15,
+        height: 1.35,
+        fontWeight: FontWeight.w600,
+        color: textColor,
+      ),
+      titleSmall: GoogleFonts.inter(
+        fontSize: 14,
+        height: 1.3,
         fontWeight: FontWeight.w600,
         color: textColor,
       ),
       bodyLarge: GoogleFonts.inter(
         fontSize: 15,
-        height: 1.5,
+        height: 1.45,
         color: textColor,
       ),
       bodyMedium: GoogleFonts.inter(
-        fontSize: 14,
-        height: 1.45,
+        fontSize: 13.5,
+        height: 1.4,
         color: textColor.withValues(alpha: 0.88),
+      ),
+      bodySmall: GoogleFonts.inter(
+        fontSize: 12,
+        height: 1.35,
+        color: textColor.withValues(alpha: 0.72),
       ),
       labelLarge: GoogleFonts.inter(
         fontSize: 13,
+        height: 1.25,
         fontWeight: FontWeight.w600,
         color: textColor,
       ),

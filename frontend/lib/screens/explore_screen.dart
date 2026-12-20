@@ -112,16 +112,21 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
                                       child: Text(
                                         m.name,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
                                         style: Theme.of(context)
                                             .textTheme
                                             .titleLarge,
                                       ),
                                     ),
+                                    const SizedBox(width: 8),
                                     Chip(
+                                      visualDensity: VisualDensity.compact,
                                       label: Text(m.country,
                                           style: const TextStyle(fontSize: 11)),
                                     ),
@@ -192,7 +197,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        childAspectRatio: 0.78,
+                        childAspectRatio: 0.70,
                         crossAxisSpacing: 12,
                         mainAxisSpacing: 12,
                       ),
